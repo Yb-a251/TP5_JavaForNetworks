@@ -34,3 +34,47 @@ In `RunnableTest`, the class implements the `Runnable` interface and is passed t
 Because Java only supports single class inheritance, extending `Thread` prevents a class from inheriting from any other parent class.  
 Implementing `Runnable` overcomes this limitation while also cleanly separating the task logic from the thread management mechanism, which is essential for later using thread pools.
 
+
+
+## Step 4 – ConnectionThread
+
+We created a ConnectionThread class extending Thread to handle each client connection separately. Each thread has its own socket, client ID and communication streams. The server sends a welcome message and echoes the messages received from the client.
+
+The cleanup() method is called in a finally block to ensure that the streams and the socket are closed even if an exception occurs. This prevents resource leaks and ensures that client connections are properly released.
+
+## Step 5 – Multithreaded TCP Server
+
+We created a MultithreadedTCPServer class based on the previous TCPServer implementation.
+
+The main thread only accepts new connections and assigns a unique ID to each client. For every connection, a ConnectionThread is created and started using the start() method.
+
+Unlike the previous server, the main thread does not wait for a client to disconnect before accepting another connection. This allows multiple clients to communicate with the server concurrently.
+
+![Step 5 - Multithreaded server](./step5.png)
+
+## Step 6 – Test with one client
+
+The TCPClient class was adapted to read the welcome message and send the quit command before disconnecting.
+
+We tested the multithreaded server with one client on localhost using port 8080.
+
+The client received its ID in the welcome message, and the server correctly echoed the messages. When the client entered quit, the connection was closed properly.
+
+The server displayed the connection and disconnection timestamps.
+
+![Step 6 - Single client test](./step6.png)
+
+## Step 8 – Shared counters
+
+We added two shared static integer variables to the server:
+
+- `activeClients`: number of active clients.
+- `totalMessages`: total number of received lines.
+
+Each client thread increments the counters when necessary and decrements `activeClients` when the connection is closed.
+
+We tested the server with two clients. After both clients disconnected, the server displayed 0 active clients and 4 received messages, including the two quit commands.
+
+These shared counters are not thread-safe, which may cause race conditions when several threads modify them simultaneously.
+
+![Step 8 - Shared counters](./step8.png)
