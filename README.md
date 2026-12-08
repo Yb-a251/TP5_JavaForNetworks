@@ -50,7 +50,7 @@ The main thread only accepts new connections and assigns a unique ID to each cli
 
 Unlike the previous server, the main thread does not wait for a client to disconnect before accepting another connection. This allows multiple clients to communicate with the server concurrently.
 
-![Step 5 - Multithreaded server](./step5.png)
+![Step 5 - Multithreaded server](./step5.PNG)
 
 ## Step 6 – Test with one client
 
@@ -62,7 +62,7 @@ The client received its ID in the welcome message, and the server correctly echo
 
 The server displayed the connection and disconnection timestamps.
 
-![Step 6 - Single client test](./step6.png)
+![Step 6 - Single client test](./step6.PNG)
 
 ## Step 8 – Shared counters
 
@@ -77,4 +77,4 @@ We tested the server with two clients. After both clients disconnected, the serv
 
 These shared counters are not thread-safe, which may cause race conditions when several threads modify them simultaneously.
 
-![Step 8 - Shared counters](./step8.png)
+![Step 8 - Shared counters](./step8.PNG)
