@@ -64,6 +64,25 @@ The server displayed the connection and disconnection timestamps.
 
 ![Step 6 - Single client test](./step6.PNG)
 
+## 7. Test with three clients
+
+We started the server and three clients at the same time.
+
+- The clients got the IDs 1, 2 and 3.
+- No client blocked the others.
+- Each client received only the echoes of its own messages.
+- The server console shows the messages of all clients mixed.
+- When a client leaves, the server logs its disconnection
+  and the other clients keep working.
+
+![Three clients](./step7.PNG)
+
+When a client disconnects, `readLine()` returns `null`.
+The loop ends and `cleanup()` closes the socket.
+The other clients are not affected.
+
+![Disconnection](./step7_disconnection.PNG)
+
 ## Step 8 – Shared counters
 
 We added two shared static integer variables to the server:
