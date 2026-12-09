@@ -125,9 +125,9 @@ In run 1, the log was written on the Windows disk. It was slow
 (about 2 seconds). I think the threads went faster, so there were
 more problems at the same time, and more messages were lost.
 
-![Run 1](./screenshots/step9_run1.PNG)
-![Run 2](./screenshots/step9_run2.PNG)
-![Run 3](./screenshots/step9_run3.PNG)
+![Run 1](./step9_run1.PNG)
+![Run 2](./step9_run2.PNG)
+![Run 3](./step9_run3.PNG)
 
 ### What happens with totalMessages++ ?
 `totalMessages++` looks like one instruction, but it is 3 steps:
