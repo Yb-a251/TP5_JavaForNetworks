@@ -64,7 +64,7 @@ The server displayed the connection and disconnection timestamps.
 
 ![Step 6 - Single client test](./step6.PNG)
 
-## 7. Test with three clients
+## Step 7. Test with three clients
 
 We started the server and three clients at the same time.
 
@@ -97,3 +97,50 @@ We tested the server with two clients. After both clients disconnected, the serv
 These shared counters are not thread-safe, which may cause race conditions when several threads modify them simultaneously.
 
 ![Step 8 - Shared counters](./step8.PNG)
+
+
+## 9. Load test
+
+I wrote `LoadTestClient`. It starts 50 clients at the same time.
+Each client sends 1000 lines to the server and reads the answers.
+It does not send `quit`.
+
+So we expect:
+- activeClients = 0
+- totalMessages = 50 x 1000 = 50000
+
+I restarted the server before each run.
+
+| Run | activeClients | totalMessages | Expected | Lost |
+|-----|---------------|---------------|----------|------|
+| 1   | 0             | 49997         | 50000    | 3    |
+| 2   | 0             | 49172         | 50000    | 828  |
+| 3   | 0             | 49362         | 50000    | 638  |
+
+The result is wrong and it is different each time.
+Some messages are lost.
+
+In run 1, the log was written on the Windows disk. It was slow
+(75 seconds). In runs 2 and 3, the log was in `/tmp`. It was fast
+(about 2 seconds). I think the threads went faster, so there were
+more problems at the same time, and more messages were lost.
+
+![Run 1](./screenshots/step9_run1.PNG)
+![Run 2](./screenshots/step9_run2.PNG)
+![Run 3](./screenshots/step9_run3.PNG)
+
+### What happens with totalMessages++ ?
+`totalMessages++` looks like one instruction, but it is 3 steps:
+1. read the value
+2. add 1
+3. write the value
+
+Two threads can do this at the same time.
+Both read 100. Both write 101.
+We counted 2 messages, but the value only went up by 1.
+So one message is lost. This is a race condition.
+
+`activeClients` has the same problem.
+It was correct in my tests, but I think it was luck.
+It changes only 100 times, so it is rare to have a problem.
+`totalMessages` changes 50 000 times, so it happens a lot.

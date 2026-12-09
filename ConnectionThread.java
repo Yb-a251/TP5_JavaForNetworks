@@ -25,7 +25,7 @@ public class ConnectionThread extends Thread {
     public void run() {
 
         // Increment the number of active clients
-        MultithreadedTCPServer.activeClients++;
+        MultithreadedTCPServer.activeClients.incrementAndGet();
 
         String clientIP = clientSocket.getInetAddress().getHostAddress();
 
@@ -50,7 +50,7 @@ public class ConnectionThread extends Thread {
             while (message != null) {
 
                 // Count every received line
-                MultithreadedTCPServer.totalMessages++;
+                MultithreadedTCPServer.totalMessages.incrementAndGet();
 
                 if (message.equals("quit")) {
                     break;
@@ -94,7 +94,7 @@ public class ConnectionThread extends Thread {
         }
 
         // Decrement the number of active clients
-        MultithreadedTCPServer.activeClients--;
+        MultithreadedTCPServer.activeClients.decrementAndGet();
 
         System.out.println(LocalDateTime.now() + " - Client "
                 + clientId + " disconnected.");
@@ -103,9 +103,9 @@ public class ConnectionThread extends Thread {
                 + (Thread.activeCount() - 1));
 
         System.out.println("Active clients: "
-                + MultithreadedTCPServer.activeClients);
+                + MultithreadedTCPServer.activeClients.get());
 
         System.out.println("Total messages: "
-                + MultithreadedTCPServer.totalMessages);
+                + MultithreadedTCPServer.totalMessages.get());
     }
 }

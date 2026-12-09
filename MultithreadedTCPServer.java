@@ -1,5 +1,6 @@
 import java.io.*;
 import java.net.*;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /** TCP server that handles multiple clients concurrently. */
 public class MultithreadedTCPServer {
@@ -8,9 +9,9 @@ public class MultithreadedTCPServer {
     private final int port;
     private int nextClientId = 0;
 
-    // Shared counters used by all client threads
-    public static int activeClients = 0;
-    public static int totalMessages = 0;
+    // Shared counters used by all client threads (thread-safe)
+    public static final AtomicInteger activeClients = new AtomicInteger(0);
+    public static final AtomicInteger totalMessages = new AtomicInteger(0);
 
     /** Creates a server with the given port. */
     public MultithreadedTCPServer(int port) {
