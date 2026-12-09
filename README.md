@@ -138,9 +138,32 @@ more problems at the same time, and more messages were lost.
 Two threads can do this at the same time.
 Both read 100. Both write 101.
 We counted 2 messages, but the value only went up by 1.
-So one message is lost. This is a race condition.
+So one message is lost.
 
 `activeClients` has the same problem.
 It was correct in my tests, but I think it was luck.
 It changes only 100 times, so it is rare to have a problem.
-`totalMessages` changes 50 000 times, so it happens a lot.
+`totalMessages` changes 50 000 times, very frequently
+
+## 10. AtomicInteger
+
+I replaced the two `int` counters by `AtomicInteger`.
+I use `incrementAndGet()` and `decrementAndGet()`.
+"Read, add 1, write" is now done in one step,
+so two threads cannot mix anymore.
+
+I ran the same test (50 clients x 1000 lines) two times.
+
+| Run | activeClients | totalMessages | Expected |
+|-----|---------------|---------------|----------|
+| 1   | 0             | 50000         | 50000    |
+| 2   | 0             | 50000         | 50000    |
+
+The result is correct each time.
+
+![Step 10](./screenshots/step10.PNG)
+
+### Another way to fix it
+We can use `synchronized` around `totalMessages++`.
+Only one thread can enter the block at a time.
+The others wait.
