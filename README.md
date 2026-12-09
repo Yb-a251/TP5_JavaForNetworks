@@ -161,7 +161,7 @@ I ran the same test (50 clients x 1000 lines) two times.
 
 The result is correct each time.
 
-![Step 10](./screenshots/step10.PNG)
+![Step 10](./step10.PNG)
 
 ### Another way to fix it
 We can use `synchronized` around `totalMessages++`.
