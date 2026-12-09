@@ -101,7 +101,7 @@ These shared counters are not thread-safe, which may cause race conditions when 
 
 ## 9. Load test
 
-I wrote `LoadTestClient`. It starts 50 clients at the same time.
+`LoadTestClient` starts 50 clients at the same time.
 Each client sends 1000 lines to the server and reads the answers.
 It does not send `quit`.
 
@@ -109,7 +109,7 @@ So we expect:
 - activeClients = 0
 - totalMessages = 50 x 1000 = 50000
 
-I restarted the server before each run.
+We restarted the server before each run.
 
 | Run | activeClients | totalMessages | Expected | Lost |
 |-----|---------------|---------------|----------|------|
@@ -121,12 +121,14 @@ The result is wrong and it is different each time.
 Some messages are lost.
 
 In run 1, the log was written on the Windows disk. It was slow
-(75 seconds). In runs 2 and 3, the log was in `/tmp`. It was fast
-(about 2 seconds). I think the threads went faster, so there were
-more problems at the same time, and more messages were lost.
-
+(75 seconds). In runs 2 and 3, the log was in `/tmp`. It was faster, more messages were lost.
+Run1: 
 ![Run 1](./step9_run1.PNG)
+
+Run2 : 
 ![Run 2](./step9_run2.PNG)
+
+Run3 : 
 ![Run 3](./step9_run3.PNG)
 
 ### What happens with totalMessages++ ?
@@ -147,12 +149,12 @@ It changes only 100 times, so it is rare to have a problem.
 
 ## 10. AtomicInteger
 
-I replaced the two `int` counters by `AtomicInteger`.
-I use `incrementAndGet()` and `decrementAndGet()`.
+We replaced the two `int` counters by `AtomicInteger`.
+we use `incrementAndGet()` and `decrementAndGet()`.
 "Read, add 1, write" is now done in one step,
 so two threads cannot mix anymore.
 
-I ran the same test (50 clients x 1000 lines) two times.
+We ran the same test (50 clients x 1000 lines) two times.
 
 | Run | activeClients | totalMessages | Expected |
 |-----|---------------|---------------|----------|
