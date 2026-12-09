@@ -99,7 +99,7 @@ These shared counters are not thread-safe, which may cause race conditions when 
 ![Step 8 - Shared counters](./step8.PNG)
 
 
-## 9. Load test
+## Step 9. Load test
 
 `LoadTestClient` starts 50 clients at the same time.
 Each client sends 1000 lines to the server and reads the answers.
@@ -147,7 +147,7 @@ It was correct in my tests, but I think it was luck.
 It changes only 100 times, so it is rare to have a problem.
 `totalMessages` changes 50 000 times, very frequently
 
-## 10. AtomicInteger
+## Step 10. AtomicInteger
 
 We replaced the two `int` counters by `AtomicInteger`.
 we use `incrementAndGet()` and `decrementAndGet()`.
@@ -169,3 +169,18 @@ The result is correct each time.
 We can use `synchronized` around `totalMessages++`.
 Only one thread can enter the block at a time.
 The others wait.
+
+## Step 11
+
+### a. Why is `int` safe for `nextClientId`?
+Only the main thread changes it, in the `accept()` loop.
+One thread only, so no race condition.
+
+In the constructor of `ConnectionThread`, it is still safe:
+the main thread calls the constructor.
+
+In `run()`, it is not safe: many threads run it at the same time.
+Two clients could get the same ID.
+
+### b. Why is `Thread.activeCount()` an estimate?
+Threads start and stop all the time, so the number change
